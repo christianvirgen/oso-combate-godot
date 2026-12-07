@@ -1,0 +1,445 @@
+[gd_scene format=3 uid="uid://d0eyhgnnfihqk"]
+
+[ext_resource type="Script" uid="uid://dojpu1mk7htb4" path="res://luchador.gd" id="1"]
+[ext_resource type="Texture2D" uid="uid://cgpwhceyeil0s" path="res://arte/oso_caminata_nueva.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://cya466nwg6uo4" path="res://arte/oso_jab.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://88defxftldjf" path="res://arte/oso_cross.png" id="5"]
+[ext_resource type="Texture2D" uid="uid://d37e2v22220ob" path="res://arte/oso_patada.png" id="6"]
+[ext_resource type="Texture2D" uid="uid://b04p5ccidbgc" path="res://arte/oso_saltos.png" id="7"]
+
+[ext_resource type="Texture2D" path="res://arte/oso_defensa.png" id="8"]
+
+[ext_resource type="Texture2D" path="res://arte/oso_caidas.png" id="9"]
+
+[ext_resource type="Texture2D" path="res://arte/oso_caja_sorpresa.png" id="10"]
+
+[sub_resource type="AtlasTexture" id="Caja0"]
+atlas = ExtResource("10")
+region = Rect2(0, 0, 560, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Caja1"]
+atlas = ExtResource("10")
+region = Rect2(560, 0, 560, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Caja2"]
+atlas = ExtResource("10")
+region = Rect2(1120, 0, 560, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Caja3"]
+atlas = ExtResource("10")
+region = Rect2(1680, 0, 560, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Caja4"]
+atlas = ExtResource("10")
+region = Rect2(2240, 0, 560, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Caja5"]
+atlas = ExtResource("10")
+region = Rect2(2800, 0, 560, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall0"]
+atlas = ExtResource("9")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall1"]
+atlas = ExtResource("9")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall2"]
+atlas = ExtResource("9")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall3"]
+atlas = ExtResource("9")
+region = Rect2(1440, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall4"]
+atlas = ExtResource("9")
+region = Rect2(0, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall5"]
+atlas = ExtResource("9")
+region = Rect2(480, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall6"]
+atlas = ExtResource("9")
+region = Rect2(960, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall7"]
+atlas = ExtResource("9")
+region = Rect2(1440, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall8"]
+atlas = ExtResource("9")
+region = Rect2(0, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall9"]
+atlas = ExtResource("9")
+region = Rect2(480, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall10"]
+atlas = ExtResource("9")
+region = Rect2(960, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Fall11"]
+atlas = ExtResource("9")
+region = Rect2(1440, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def0"]
+atlas = ExtResource("8")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def1"]
+atlas = ExtResource("8")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def2"]
+atlas = ExtResource("8")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def3"]
+atlas = ExtResource("8")
+region = Rect2(1440, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def4"]
+atlas = ExtResource("8")
+region = Rect2(0, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def5"]
+atlas = ExtResource("8")
+region = Rect2(480, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def6"]
+atlas = ExtResource("8")
+region = Rect2(960, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Def7"]
+atlas = ExtResource("8")
+region = Rect2(1440, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="CapsuleShape2D" id="Body"]
+radius = 88.0
+height = 320.0
+
+[sub_resource type="AtlasTexture" id="Jab1"]
+atlas = ExtResource("4")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cross2"]
+atlas = ExtResource("5")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cross3"]
+atlas = ExtResource("5")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Cross1"]
+atlas = ExtResource("5")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jab2"]
+atlas = ExtResource("4")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jab3"]
+atlas = ExtResource("4")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump6"]
+atlas = ExtResource("7")
+region = Rect2(0, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump7"]
+atlas = ExtResource("7")
+region = Rect2(480, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump8"]
+atlas = ExtResource("7")
+region = Rect2(960, 896, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump3"]
+atlas = ExtResource("7")
+region = Rect2(0, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump4"]
+atlas = ExtResource("7")
+region = Rect2(480, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump5"]
+atlas = ExtResource("7")
+region = Rect2(960, 448, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump0"]
+atlas = ExtResource("7")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump1"]
+atlas = ExtResource("7")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Jump2"]
+atlas = ExtResource("7")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Kick1"]
+atlas = ExtResource("6")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Kick2"]
+atlas = ExtResource("6")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Kick3"]
+atlas = ExtResource("6")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk1"]
+atlas = ExtResource("3")
+region = Rect2(0, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk2"]
+atlas = ExtResource("3")
+region = Rect2(480, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk3"]
+atlas = ExtResource("3")
+region = Rect2(960, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk4"]
+atlas = ExtResource("3")
+region = Rect2(1440, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk5"]
+atlas = ExtResource("3")
+region = Rect2(1920, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="AtlasTexture" id="Walk6"]
+atlas = ExtResource("3")
+region = Rect2(2400, 0, 480, 448)
+filter_clip = true
+
+[sub_resource type="SpriteFrames" id="Frames"]
+animations = [{
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("Jab1")
+}, {
+"duration": 1.2,
+"texture": SubResource("Cross2")
+}, {
+"duration": 2.3,
+"texture": SubResource("Cross3")
+}, {
+"duration": 1.5,
+"texture": SubResource("Cross2")
+}, {
+"duration": 1.5,
+"texture": SubResource("Cross1")
+}],
+"loop": 0,
+"name": &"cross",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("Jab1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jab2")
+}, {
+"duration": 1.5,
+"texture": SubResource("Jab3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jab2")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jab1")
+}],
+"loop": 0,
+"name": &"jab",
+"speed": 11.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Jump6")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump7")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump8")
+}],
+"loop": 0,
+"name": &"jump_backward",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Jump3")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump4")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump5")
+}],
+"loop": 0,
+"name": &"jump_forward",
+"speed": 10.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("Jump0")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump1")
+}, {
+"duration": 1.0,
+"texture": SubResource("Jump2")
+}],
+"loop": 0,
+"name": &"jump_vertical",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.2,
+"texture": SubResource("Kick1")
+}, {
+"duration": 1.8,
+"texture": SubResource("Kick2")
+}, {
+"duration": 2.6,
+"texture": SubResource("Kick3")
+}, {
+"duration": 2.1,
+"texture": SubResource("Kick2")
+}, {
+"duration": 1.8,
+"texture": SubResource("Kick1")
+}],
+"loop": 0,
+"name": &"patada_frontal",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 0.7,
+"texture": SubResource("Jab1")
+}],
+"loop": 1,
+"name": &"reposo",
+"speed": 5.0
+}, {
+"frames": [{"duration": 1.7583333, "texture": SubResource("Walk1")}, {"duration": 1.7583333, "texture": SubResource("Walk2")}, {"duration": 1.7583333, "texture": SubResource("Walk3")}, {"duration": 1.7583333, "texture": SubResource("Walk4")}, {"duration": 1.7583333, "texture": SubResource("Walk5")}, {"duration": 1.7583333, "texture": SubResource("Walk6")}],
+"loop": 1,
+"name": &"walk_forward",
+"speed": 17.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Def0")}, {"duration": 1.0, "texture": SubResource("Def1")}],
+"loop": 0,
+"name": &"block_enter",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Def2")}],
+"loop": 0,
+"name": &"block_hold",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Def1")}, {"duration": 1.0, "texture": SubResource("Def3")}],
+"loop": 0,
+"name": &"block_exit",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1.0, "texture": SubResource("Def5")}, {"duration": 1.0, "texture": SubResource("Def6")}, {"duration": 1.0, "texture": SubResource("Def7")}],
+"loop": 0,
+"name": &"hit_reaction",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.8, "texture": SubResource("Fall0")}, {"duration": 1, "texture": SubResource("Fall1")}, {"duration": 1.2, "texture": SubResource("Fall2")}, {"duration": 1.5, "texture": SubResource("Fall3")}],
+"loop": 0,
+"name": &"knockdown",
+"speed": 10.0
+}, {
+"frames": [{"duration": 1, "texture": SubResource("Fall4")}, {"duration": 1.8, "texture": SubResource("Fall5")}, {"duration": 2, "texture": SubResource("Fall6")}, {"duration": 1.5, "texture": SubResource("Fall7")}],
+"loop": 0,
+"name": &"get_up",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.8, "texture": SubResource("Fall8")}, {"duration": 1.2, "texture": SubResource("Fall9")}, {"duration": 1.5, "texture": SubResource("Fall10")}, {"duration": 1, "texture": SubResource("Fall11")}],
+"loop": 0,
+"name": &"ko",
+"speed": 10.0
+}, {
+"frames": [{"duration": 0.6, "texture": SubResource("Caja0")}, {"duration": 1.4, "texture": SubResource("Caja1")}, {"duration": 1.5, "texture": SubResource("Caja2")}, {"duration": 0.6, "texture": SubResource("Caja3")}, {"duration": 1.35, "texture": SubResource("Caja4")}, {"duration": 1.8, "texture": SubResource("Caja5")}, {"duration": 1.75, "texture": SubResource("Caja1")}],
+"loop": 0,
+"name": &"caja_sorpresa",
+"speed": 10.0
+}]
+
+[node name="Oso" type="CharacterBody2D" unique_id=1833369923]
+collision_layer = 2
+collision_mask = 1
+script = ExtResource("1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=113687487]
+position = Vector2(0, -160)
+shape = SubResource("Body")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=408891786]
+position = Vector2(13.699993, -1.7828474)
+scale = Vector2(0.99708337, 1.0514286)
+sprite_frames = SubResource("Frames")
+animation = &"jump_vertical"
+autoplay = "reposo"
+frame = 2
+frame_progress = 1.0
+offset = Vector2(0, -208)

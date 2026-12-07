@@ -1,0 +1,61 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://arte/callejon.png" id="1"]
+
+[ext_resource type="PackedScene" path="res://oso.tscn" id="2"]
+
+[ext_resource type="Script" path="res://combate.gd" id="3"]
+
+[sub_resource type="RectangleShape2D" id="Floor"]
+size = Vector2(1280, 64)
+
+[sub_resource type="RectangleShape2D" id="Wall"]
+size = Vector2(64, 1400)
+
+[node name="Callejon" type="Node2D"]
+script = ExtResource("3")
+
+[node name="Fondo" type="TextureRect" parent="."]
+z_index = -1
+offset_right = 1280.0
+offset_bottom = 720.0
+mouse_filter = 2
+texture = ExtResource("1")
+expand_mode = 1
+stretch_mode = 6
+
+[node name="Suelo" type="StaticBody2D" parent="."]
+position = Vector2(640, 602)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Suelo"]
+shape = SubResource("Floor")
+
+[node name="LimiteIzquierdo" type="StaticBody2D" parent="."]
+position = Vector2(-8, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteIzquierdo"]
+shape = SubResource("Wall")
+
+[node name="LimiteDerecho" type="StaticBody2D" parent="."]
+position = Vector2(1288, -16)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="LimiteDerecho"]
+shape = SubResource("Wall")
+
+[node name="AparicionJugador" type="Marker2D" parent="."]
+position = Vector2(320, 570)
+
+[node name="AparicionRival" type="Marker2D" parent="."]
+position = Vector2(960, 570)
+
+[node name="Camara" type="Camera2D" parent="."]
+position = Vector2(640, 360)
+
+
+
+[node name="Oso" parent="AparicionJugador" node_paths=PackedStringArray("objetivo") instance=ExtResource("2")]
+objetivo = NodePath("../../AparicionRival/Rival")
+
+[node name="Rival" parent="AparicionRival" node_paths=PackedStringArray("objetivo") instance=ExtResource("2")]
+objetivo = NodePath("../../AparicionJugador/Oso")
+controlado_por_ia = true
