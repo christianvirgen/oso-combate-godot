@@ -35,10 +35,15 @@ var debug := false
 var espera_tras_caja := 0.0
 var lado_jugador := -1.0
 var hud: Node2D
+var z_jugador := 0
+var z_rival := 0
+var ultimo_atacante: CharacterBody2D
 
 
 func _ready() -> void:
 	process_physics_priority = 10
+	z_jugador = jugador.sprite.z_index
+	z_rival = rival.sprite.z_index
 	var material_gris := ShaderMaterial.new()
 	material_gris.shader = preload("res://rival_gris.gdshader")
 	rival.sprite.material = material_gris
@@ -48,6 +53,28 @@ func _ready() -> void:
 	capa.add_child(hud)
 	hud.partida = self
 	_reiniciar()
+
+
+func _process(_delta: float) -> void:
+	var ataca_jugador := _dibuja_ataque(jugador)
+	var ataca_rival := _dibuja_ataque(rival)
+	var delante: CharacterBody2D
+	if ataca_jugador and ataca_rival:
+		delante = jugador if jugador.sprite.animation == &"caja_sorpresa" else ultimo_atacante
+	elif ataca_jugador:
+		delante = jugador
+	elif ataca_rival:
+		delante = rival
+	else:
+		ultimo_atacante = null
+
+	var z_delante := maxi(z_jugador, z_rival) + 1
+	jugador.sprite.z_index = z_delante if delante == jugador else z_jugador
+	rival.sprite.z_index = z_delante if delante == rival else z_rival
+
+
+func _dibuja_ataque(oso) -> bool:
+	return oso.sprite.is_playing() and (oso.sprite.animation in oso.COMBO or oso.sprite.animation == &"caja_sorpresa")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -145,6 +172,7 @@ func _conectar(atacante, receptor, interseccion: Rect2, tipo: int) -> void:
 	if tipo < 0:
 		return
 	atacante.contacto_realizado = true
+	ultimo_atacante = atacante
 	if tipo == atacante.IMPACTO_CAJA:
 		bloqueado_ultimo = receptor.aplicar_caja(atacante)
 		if receptor == rival:
@@ -185,6 +213,7 @@ func _cerrar_ronda(es_ko: bool) -> void:
 
 
 func _reiniciar() -> void:
+	ultimo_atacante = null
 	espera_tras_caja = 0.0
 	_congelar(false)
 	for luchador in [jugador, rival]:
