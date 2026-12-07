@@ -79,6 +79,7 @@ var impulso_caida := 0.0
 @onready var origen_visual := absf(sprite.position.x)
 var orden_direccion := 0.0
 var orden_golpe := false
+var orden_caja := false
 var orden_salto := false
 var orden_bloqueo := false
 var congelado := false
@@ -140,6 +141,11 @@ func _direccion_control() -> float:
 
 func _pulso_ataque(delta: float) -> bool:
 	if controlado_por_ia:
+		if orden_caja:
+			orden_caja = false
+			if golpe_actual < 0:
+				_intentar_caja()
+			return false
 		var pendiente := orden_golpe
 		orden_golpe = false
 		return pendiente
@@ -527,6 +533,7 @@ func reiniciar_ronda() -> void:
 	orden_bloqueo = false
 	orden_salto = false
 	orden_golpe = false
+	orden_caja = false
 	contacto_realizado = false
 	_limpiar_acciones_para_caida()
 	estado_caida = Caida.LIBRE

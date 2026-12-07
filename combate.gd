@@ -1,7 +1,7 @@
 extends Node2D
 
 enum Dificultad { FACIL, NORMAL, DIFICIL }
-enum EstadoIA { REPOSO, APROXIMACION, RETROCESO, ATAQUE, COMBO, BLOQUEO, ESQUIVA, DANIO, CAIDA, RECUPERACION, KO }
+const CerebroRival = preload("res://rival_ia.gd")
 
 @export var dificultad := Dificultad.NORMAL
 @export var duracion_ronda := 99.0
@@ -18,11 +18,10 @@ enum EstadoIA { REPOSO, APROXIMACION, RETROCESO, ATAQUE, COMBO, BLOQUEO, ESQUIVA
 @onready var rival = $AparicionRival/Rival
 @onready var camara: Camera2D = $Camara
 
-var estado_ia := EstadoIA.REPOSO
-var tiempo_decision := 0.4
-var espera_ataque := 0.5
-var combo_ia := 0
-var indice_encolado := -1
+var estrategia_ia := CerebroRival.new()
+var estado_ia: int:
+	get:
+		return estrategia_ia.estado
 var tiempo := 99.0
 var terminado := false
 var resultado := ""
@@ -60,7 +59,12 @@ func _process(_delta: float) -> void:
 	var ataca_rival := _dibuja_ataque(rival)
 	var delante: CharacterBody2D
 	if ataca_jugador and ataca_rival:
-		delante = jugador if jugador.sprite.animation == &"caja_sorpresa" else ultimo_atacante
+		if jugador.sprite.animation == &"caja_sorpresa" and rival.sprite.animation != &"caja_sorpresa":
+			delante = jugador
+		elif rival.sprite.animation == &"caja_sorpresa" and jugador.sprite.animation != &"caja_sorpresa":
+			delante = rival
+		else:
+			delante = ultimo_atacante
 	elif ataca_jugador:
 		delante = jugador
 	elif ataca_rival:
@@ -107,12 +111,7 @@ func _physics_process(delta: float) -> void:
 		if vuelta.has_area():
 			_conectar(rival, jugador, vuelta, tipo_rival)
 		if ia_activa:
-			var separacion := absf(jugador.global_position.x - rival.global_position.x)
-			var minimo: float = (jugador.ancho_pushbox + rival.ancho_pushbox) * 0.5
-			var objetivo_distancia := maxf(minimo + 8.0, distancia_combate_ia)
-			if estado_ia == EstadoIA.APROXIMACION and separacion <= objetivo_distancia:
-				rival.orden_direccion = 0.0
-			_actualizar_ia(delta)
+			estrategia_ia.actualizar(self, delta)
 
 	if not terminado:
 		if jugador.vida <= 0.0 or rival.vida <= 0.0 or jugador.estado_caida == jugador.Caida.KO or rival.estado_caida == rival.Caida.KO:
@@ -180,6 +179,8 @@ func _conectar(atacante, receptor, interseccion: Rect2, tipo: int) -> void:
 	else:
 		var danos := [atacante.dano_jab, atacante.dano_cross, atacante.dano_patada]
 		bloqueado_ultimo = receptor.aplicar_impacto(tipo, atacante.global_position, tipo == 2, danos[tipo])
+	if receptor == rival and not bloqueado_ultimo:
+		estrategia_ia.registrar_impacto()
 	punto_impacto = interseccion.get_center()
 	efecto = 0.16
 	if tipo == 2 and not bloqueado_ultimo:
@@ -206,6 +207,7 @@ func _cerrar_ronda(es_ko: bool) -> void:
 		luchador.ronda_activa = false
 		luchador.orden_direccion = 0.0
 		luchador.orden_golpe = false
+		luchador.orden_caja = false
 		luchador.orden_bloqueo = false
 		luchador.orden_salto = false
 		if luchador.estado_caida == luchador.Caida.LIBRE and luchador.fase_salto == luchador.FaseSalto.SUELO:
@@ -227,97 +229,9 @@ func _reiniciar() -> void:
 	pausa = 0.0
 	efecto = 0.0
 	sacudida = 0.0
-	tiempo_decision = 0.4
-	espera_ataque = 0.5
-	combo_ia = 0
-	indice_encolado = -1
-	estado_ia = EstadoIA.REPOSO
+	estrategia_ia.reiniciar()
 	lado_jugador = signf(jugador.global_position.x - rival.global_position.x)
 	hud.reiniciar()
-
-
-func _actualizar_ia(delta: float) -> void:
-	rival.orden_golpe = false
-	rival.orden_salto = false
-	espera_ataque -= delta
-	if espera_tras_caja > 0.0:
-		espera_tras_caja = maxf(0.0, espera_tras_caja - delta)
-		rival.orden_direccion = 0.0
-		estado_ia = EstadoIA.DANIO if rival.defensa == rival.Defensa.DANIO else EstadoIA.RECUPERACION
-		return
-	if rival.estado_caida != rival.Caida.LIBRE or rival.defensa == rival.Defensa.DANIO:
-		rival.orden_direccion = 0.0
-		rival.orden_bloqueo = false
-		combo_ia = 0
-		if rival.estado_caida == rival.Caida.KO:
-			estado_ia = EstadoIA.KO
-		elif rival.estado_caida == rival.Caida.LEVANTANDO:
-			estado_ia = EstadoIA.RECUPERACION
-		elif rival.estado_caida != rival.Caida.LIBRE:
-			estado_ia = EstadoIA.CAIDA
-		else:
-			estado_ia = EstadoIA.DANIO
-		tiempo_decision = _reaccion()
-		return
-
-	if rival.golpe_actual >= 0:
-		estado_ia = EstadoIA.COMBO if combo_ia > 1 else EstadoIA.ATAQUE
-		var indice: int = rival.golpe_actual
-		if indice + 1 < combo_ia and indice != indice_encolado and rival.sprite.frame >= 2:
-			rival.orden_golpe = true
-			indice_encolado = indice
-		return
-	if rival.fase_salto != rival.FaseSalto.SUELO:
-		return
-
-	tiempo_decision -= delta
-	if tiempo_decision > 0.0:
-		return
-	tiempo_decision = _reaccion()
-	rival.orden_direccion = 0.0
-	rival.orden_bloqueo = false
-	var hacia := signf(jugador.global_position.x - rival.global_position.x)
-	var distancia := absf(jugador.global_position.x - rival.global_position.x)
-	var minimo: float = (jugador.ancho_pushbox + rival.ancho_pushbox) * 0.5
-	var objetivo_distancia := maxf(minimo + 8.0, distancia_combate_ia)
-	var peligro: bool = jugador.golpe_actual >= 0 and distancia < 275.0
-	var dificultad_factor := float(dificultad)
-	var tirada := randf()
-	var vida_baja: bool = rival.vida < rival.vida_maxima * 0.35
-	if peligro and tirada < 0.27 + 0.19 * dificultad_factor:
-		estado_ia = EstadoIA.BLOQUEO
-		rival.orden_bloqueo = true
-	elif peligro and tirada > 0.8 and dificultad != Dificultad.FACIL:
-		estado_ia = EstadoIA.ESQUIVA
-		rival.orden_direccion = -hacia
-		rival.orden_salto = true
-	elif distancia > objetivo_distancia + 5.0:
-		estado_ia = EstadoIA.APROXIMACION
-		rival.orden_direccion = hacia
-		rival.orden_salto = distancia > 365.0 and tirada < 0.13 + dificultad_factor * 0.05
-	elif espera_ataque <= 0.0 and tirada < 0.78 and rival.defensa == rival.Defensa.LIBRE:
-		estado_ia = EstadoIA.ATAQUE
-		combo_ia = 1
-		if tirada < 0.16 + 0.16 * dificultad_factor:
-			combo_ia = 3 if tirada < 0.07 + 0.10 * dificultad_factor else 2
-		indice_encolado = -1
-		rival.orden_golpe = true
-		espera_ataque = randf_range(0.92, 1.4) - dificultad_factor * 0.16
-	elif tirada < (0.68 if vida_baja else 0.44):
-		estado_ia = EstadoIA.RETROCESO
-		rival.orden_direccion = -hacia
-	else:
-		estado_ia = EstadoIA.REPOSO
-
-
-func _reaccion() -> float:
-	match dificultad:
-		Dificultad.FACIL:
-			return randf_range(0.43, 0.50)
-		Dificultad.DIFICIL:
-			return randf_range(0.25, 0.36)
-		_:
-			return randf_range(0.31, 0.46)
 
 
 func _draw() -> void:
