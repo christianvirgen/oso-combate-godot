@@ -2,12 +2,10 @@
 
 [ext_resource type="Texture2D" uid="uid://ceq2mwi5rknfq" path="res://arte/gato/gato_00.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://w7sf0rcydd5u" path="res://arte/gato/gato_01.png" id="2"]
-[ext_resource type="Texture2D" uid="uid://dpcdwmdxb2mhm" path="res://arte/gato/gato_03.png" id="4"]
+[ext_resource type="Texture2D" uid="uid://dy2xnbhh86doc" path="res://arte/gato/gato_02.png" id="3"]
 [ext_resource type="Texture2D" uid="uid://luixk6dee0qr" path="res://arte/gato/gato_04.png" id="5"]
-[ext_resource type="Texture2D" uid="uid://c8lhull07ewln" path="res://arte/gato/gato_05.png" id="6"]
 
-[ext_resource type="Texture2D" path="res://arte/gato/gato_02.png" id="3"]
-[ext_resource type="Texture2D" path="res://arte/gato/gato_06.png" id="7"]
+[ext_resource type="Texture2D" path="res://arte/gato/gato_03.png" id="4"]
 
 [sub_resource type="SpriteFrames" id="Poses"]
 animations = [{
@@ -15,13 +13,11 @@ animations = [{
 {"duration": 1.0, "texture": ExtResource("2")},
 {"duration": 1.0, "texture": ExtResource("3")},
 {"duration": 1.5, "texture": ExtResource("4")},
-{"duration": 1.0, "texture": ExtResource("5")},
-{"duration": 0.65, "texture": ExtResource("6")},
-{"duration": 0.65, "texture": ExtResource("7")}
+{"duration": 0.65, "texture": ExtResource("5")}
 ],
 "loop": 1,
 "name": &"caminar",
-"speed": 11.0
+"speed": 8.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -36,5 +32,5 @@ animations = [{
 sprite_frames = SubResource("Poses")
 animation = &"caminar"
 autoplay = "reposo"
-frame_progress = 0.9537079
+frame_progress = 0.02580063
 offset = Vector2(0, -160)
