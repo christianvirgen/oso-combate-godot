@@ -75,4 +75,4 @@ theme_override_colors/font_shadow_color = Color(0, 0, 0, 1)
 theme_override_constants/shadow_offset_x = 2
 theme_override_constants/shadow_offset_y = 2
 theme_override_font_sizes/font_size = 17
-text = "← →  Mover     Q  Jetpack     E  Patada     W  Bloquear     1  Golpe de prueba     G  Volver"
+text = "← →  Mover     Q  Jetpack     E  Patada     W  Bloquear     1  Golpe     2  Derribo     3  KO     R  Levantar del KO     G  Volver"

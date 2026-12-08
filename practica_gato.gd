@@ -39,6 +39,14 @@ func _physics_process(delta: float) -> void:
 
 
 func _procesar_tierra(delta: float) -> void:
+	if gato.animation == &"ko":
+		return
+	if gato.animation == &"knockdown":
+		if not gato.is_playing():
+			gato.play(&"get_up")
+		return
+	if gato.animation == &"get_up" and gato.is_playing():
+		return
 	if gato.animation == &"patada_propulsion" and gato.is_playing():
 		if gato.frame >= 2 and gato.frame <= 5:
 			var frente := -1.0 if gato.flip_h else 1.0
@@ -110,12 +118,14 @@ func _mover_horizontal(pixeles_por_segundo: float, delta: float) -> void:
 	gato.position.x = clampf(gato.position.x + pixeles_por_segundo * delta, 170.0, 1110.0)
 
 
-func recibir_golpe(desde_enfrente: bool) -> void:
+func recibir_golpe(desde_enfrente: bool, fuerte: bool = false) -> void:
 	if estado_vuelo != Vuelo.TIERRA or (desde_enfrente and bloqueo_sostenido):
+		return
+	if gato.animation in [&"knockdown", &"ko"] or (gato.animation == &"get_up" and gato.is_playing()):
 		return
 	bloqueo_sostenido = false
 	gato.stop()
-	gato.play(&"hit_reaction")
+	gato.play(&"knockdown" if fuerte else &"hit_reaction")
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
@@ -123,6 +133,16 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		return
 	if event.physical_keycode == KEY_1:
 		recibir_golpe(true)
+		get_viewport().set_input_as_handled()
+	elif event.physical_keycode == KEY_2:
+		recibir_golpe(true, true)
+		get_viewport().set_input_as_handled()
+	elif event.physical_keycode == KEY_3 and estado_vuelo == Vuelo.TIERRA:
+		bloqueo_sostenido = false
+		gato.play(&"ko")
+		get_viewport().set_input_as_handled()
+	elif event.physical_keycode == KEY_R and gato.animation == &"ko":
+		gato.play(&"reposo")
 		get_viewport().set_input_as_handled()
 	elif event.physical_keycode == KEY_G:
 		get_viewport().set_input_as_handled()

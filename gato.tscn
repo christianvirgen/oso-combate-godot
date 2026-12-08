@@ -1,5 +1,17 @@
 [gd_scene format=3 uid="uid://yc27ooeshgai"]
 
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_00.png" id="gderr0"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_01.png" id="gderr1"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_02.png" id="gderr2"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_03.png" id="gderr3"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_04.png" id="gderr4"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_05.png" id="gderr5"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_06.png" id="gderr6"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_07.png" id="gderr7"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_08.png" id="gderr8"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_09.png" id="gderr9"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_10.png" id="gderr10"]
+[ext_resource type="Texture2D" path="res://arte/gato/derribo/derribo_11.png" id="gderr11"]
 [ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_00.png" id="def0"]
 [ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_01.png" id="def1"]
 [ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_02.png" id="def2"]
@@ -39,6 +51,25 @@
 
 [sub_resource type="SpriteFrames" id="Poses"]
 animations = [
+{
+"frames": [{"duration": 0.5, "texture": ExtResource("gderr4")}, {"duration": 1.0, "texture": ExtResource("gderr5")}, {"duration": 1.3, "texture": ExtResource("gderr6")}, {"duration": 3.5, "texture": ExtResource("gderr7")}],
+"loop": false,
+"name": &"knockdown",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 0.5, "texture": ExtResource("gderr0")}, {"duration": 1.5, "texture": ExtResource("gderr1")}, {"duration": 1.5, "texture": ExtResource("gderr2")}, {"duration": 1.0, "texture": ExtResource("gderr3")}],
+"loop": false,
+"name": &"get_up",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 0.5, "texture": ExtResource("gderr8")}, {"duration": 1.2, "texture": ExtResource("gderr9")}, {"duration": 1.5, "texture": ExtResource("gderr10")}, {"duration": 1.0, "texture": ExtResource("gderr11")}],
+"loop": false,
+"name": &"ko",
+"speed": 10.0
+},
+
 {
 "frames": [{"duration": 1.0, "texture": ExtResource("def0")}, {"duration": 1.0, "texture": ExtResource("def1")}, {"duration": 1.0, "texture": ExtResource("def2")}],
 "loop": false,
