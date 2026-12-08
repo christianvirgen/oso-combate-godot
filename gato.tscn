@@ -1,5 +1,11 @@
 [gd_scene format=3 uid="uid://yc27ooeshgai"]
 
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_06.png" id="desc0"]
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_07.png" id="desc1"]
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_08.png" id="desc2"]
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_09.png" id="desc3"]
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_10.png" id="desc4"]
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_11.png" id="desc5"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_00.png" id="jet0"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_01.png" id="jet1"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_02.png" id="jet2"]
@@ -23,6 +29,18 @@
 
 [sub_resource type="SpriteFrames" id="Poses"]
 animations = [
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("desc0")}, {"duration": 1.0, "texture": ExtResource("desc1")}, {"duration": 1.0, "texture": ExtResource("desc2")}],
+"loop": false,
+"name": &"caida_jetpack",
+"speed": 8.0
+},
+{
+"frames": [{"duration": 0.8, "texture": ExtResource("desc3")}, {"duration": 1.5, "texture": ExtResource("desc4")}, {"duration": 1.0, "texture": ExtResource("desc5")}],
+"loop": false,
+"name": &"aterrizaje_jetpack",
+"speed": 10.0
+},
 {
 "frames": [{"duration": 1.0, "texture": ExtResource("jet0")}, {"duration": 1.0, "texture": ExtResource("jet1")}, {"duration": 1.0, "texture": ExtResource("jet2")}],
 "loop": false,

@@ -1,6 +1,6 @@
 extends Node2D
 
-enum Vuelo { TIERRA, DESPEGUE, SOSTENIDO, CAIDA }
+enum Vuelo { TIERRA, DESPEGUE, SOSTENIDO, CAIDA, ATERRIZAJE }
 
 @export var velocidad := 105.0
 @export var velocidad_propulsion := 330.0
@@ -23,11 +23,15 @@ var velocidad_caida := 0.0
 
 
 func _physics_process(delta: float) -> void:
-	if estado_vuelo != Vuelo.TIERRA:
-		_procesar_vuelo(delta)
-	else:
+	if estado_vuelo == Vuelo.TIERRA or estado_vuelo == Vuelo.ATERRIZAJE:
 		combustible = minf(duracion_combustible, combustible + delta * duracion_combustible / tiempo_recarga)
-		_procesar_tierra(delta)
+		if estado_vuelo == Vuelo.TIERRA:
+			_procesar_tierra(delta)
+		elif not gato.is_playing():
+			estado_vuelo = Vuelo.TIERRA
+			gato.play(&"reposo")
+	else:
+		_procesar_vuelo(delta)
 	barra_combustible.value = combustible / duracion_combustible
 	var objetivo_camara := -clampf((suelo_y - gato.position.y - 170.0) * 0.72, 0.0, 80.0)
 	camara.offset.y = move_toward(camara.offset.y, objetivo_camara, 450.0 * delta)
@@ -62,8 +66,9 @@ func _procesar_vuelo(delta: float) -> void:
 		velocidad_caida += gravedad_jetpack * delta
 		gato.position.y = minf(suelo_y, gato.position.y + velocidad_caida * delta)
 		if gato.position.y >= suelo_y:
-			estado_vuelo = Vuelo.TIERRA
+			estado_vuelo = Vuelo.ATERRIZAJE
 			velocidad_caida = 0.0
+			gato.play(&"aterrizaje_jetpack")
 		return
 
 	combustible = maxf(0.0, combustible - delta)
@@ -71,7 +76,7 @@ func _procesar_vuelo(delta: float) -> void:
 		combustible = 0.0
 		estado_vuelo = Vuelo.CAIDA
 		velocidad_caida = 0.0
-		gato.play(&"reposo")
+		gato.play(&"caida_jetpack")
 		return
 
 	var direccion := Input.get_axis(&"ui_left", &"ui_right")
