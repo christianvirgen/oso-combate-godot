@@ -3,21 +3,41 @@
 [ext_resource type="Texture2D" uid="uid://ceq2mwi5rknfq" path="res://arte/gato/gato_00.png" id="1"]
 [ext_resource type="Texture2D" uid="uid://w7sf0rcydd5u" path="res://arte/gato/gato_01.png" id="2"]
 [ext_resource type="Texture2D" uid="uid://dy2xnbhh86doc" path="res://arte/gato/gato_02.png" id="3"]
+[ext_resource type="Texture2D" uid="uid://dpcdwmdxb2mhm" path="res://arte/gato/gato_03.png" id="4"]
 [ext_resource type="Texture2D" uid="uid://luixk6dee0qr" path="res://arte/gato/gato_04.png" id="5"]
 
-[ext_resource type="Texture2D" path="res://arte/gato/gato_03.png" id="4"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_00.png" id="kick0"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_01.png" id="kick1"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_02.png" id="kick2"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_03.png" id="kick3"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_04.png" id="kick4"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_05.png" id="kick5"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_06.png" id="kick6"]
+[ext_resource type="Texture2D" path="res://arte/gato/patada/patada_07.png" id="kick7"]
 
 [sub_resource type="SpriteFrames" id="Poses"]
 animations = [{
-"frames": [
-{"duration": 1.0, "texture": ExtResource("2")},
-{"duration": 1.0, "texture": ExtResource("3")},
-{"duration": 1.5, "texture": ExtResource("4")},
-{"duration": 0.65, "texture": ExtResource("5")}
-],
+"frames": [{"duration": 0.7, "texture": ExtResource("kick0")}, {"duration": 1.3, "texture": ExtResource("kick1")}, {"duration": 1, "texture": ExtResource("kick2")}, {"duration": 1, "texture": ExtResource("kick3")}, {"duration": 1.45, "texture": ExtResource("kick4")}, {"duration": 1.1, "texture": ExtResource("kick5")}, {"duration": 1.2, "texture": ExtResource("kick6")}, {"duration": 0.85, "texture": ExtResource("kick7")}],
+"loop": false,
+"name": &"patada_propulsion",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3")
+}, {
+"duration": 1.5,
+"texture": ExtResource("4")
+}, {
+"duration": 0.65,
+"texture": ExtResource("5")
+}],
 "loop": 1,
 "name": &"caminar",
-"speed": 8.0
+"speed": 7.0
 }, {
 "frames": [{
 "duration": 1.0,
@@ -32,5 +52,5 @@ animations = [{
 sprite_frames = SubResource("Poses")
 animation = &"caminar"
 autoplay = "reposo"
-frame_progress = 0.02580063
+frame_progress = 0.6019646
 offset = Vector2(0, -160)
