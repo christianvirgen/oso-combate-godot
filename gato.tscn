@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://yc27ooeshgai"]
 
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_12.png" id="jet6"]
+[ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_13.png" id="jet7"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_06.png" id="desc0"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_07.png" id="desc1"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_08.png" id="desc2"]
@@ -30,25 +32,25 @@
 [sub_resource type="SpriteFrames" id="Poses"]
 animations = [
 {
-"frames": [{"duration": 1.0, "texture": ExtResource("desc0")}, {"duration": 1.0, "texture": ExtResource("desc1")}, {"duration": 1.0, "texture": ExtResource("desc2")}],
+"frames": [{"duration": 0.75, "texture": ExtResource("desc0")}, {"duration": 0.75, "texture": ExtResource("desc1")}, {"duration": 0.75, "texture": ExtResource("desc2")}, {"duration": 0.75, "texture": ExtResource("desc3")}],
 "loop": false,
 "name": &"caida_jetpack",
 "speed": 8.0
 },
 {
-"frames": [{"duration": 0.8, "texture": ExtResource("desc3")}, {"duration": 1.5, "texture": ExtResource("desc4")}, {"duration": 1.0, "texture": ExtResource("desc5")}],
+"frames": [{"duration": 2.3, "texture": ExtResource("desc4")}, {"duration": 1.0, "texture": ExtResource("desc5")}],
 "loop": false,
 "name": &"aterrizaje_jetpack",
 "speed": 10.0
 },
 {
-"frames": [{"duration": 1.0, "texture": ExtResource("jet0")}, {"duration": 1.0, "texture": ExtResource("jet1")}, {"duration": 1.0, "texture": ExtResource("jet2")}],
+"frames": [{"duration": 0.75, "texture": ExtResource("jet0")}, {"duration": 0.75, "texture": ExtResource("jet1")}, {"duration": 0.75, "texture": ExtResource("jet2")}, {"duration": 0.75, "texture": ExtResource("jet6")}],
 "loop": false,
 "name": &"despegue_jetpack",
 "speed": 10.0
 },
 {
-"frames": [{"duration": 1.0, "texture": ExtResource("jet3")}, {"duration": 1.0, "texture": ExtResource("jet4")}, {"duration": 1.0, "texture": ExtResource("jet5")}],
+"frames": [{"duration": 0.75, "texture": ExtResource("jet3")}, {"duration": 0.75, "texture": ExtResource("jet4")}, {"duration": 0.75, "texture": ExtResource("jet5")}, {"duration": 0.75, "texture": ExtResource("jet7")}],
 "loop": true,
 "name": &"vuelo_jetpack",
 "speed": 8.0
