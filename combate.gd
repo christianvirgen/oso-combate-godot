@@ -82,6 +82,10 @@ func _dibuja_ataque(oso) -> bool:
 
 
 func _unhandled_key_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.physical_keycode == KEY_G and event.pressed and not event.echo:
+		get_viewport().set_input_as_handled()
+		get_tree().change_scene_to_file("res://practica_gato.tscn")
+		return
 	if event is InputEventKey and event.physical_keycode == KEY_F3 and event.pressed and not event.echo:
 		debug = not debug
 		jugador.depuracion = debug
