@@ -20,6 +20,7 @@ enum Vuelo { TIERRA, DESPEGUE, SOSTENIDO, CAIDA, ATERRIZAJE }
 
 var estado_vuelo := Vuelo.TIERRA
 var velocidad_caida := 0.0
+var bloqueo_sostenido := false
 
 
 func _physics_process(delta: float) -> void:
@@ -42,6 +43,19 @@ func _procesar_tierra(delta: float) -> void:
 		if gato.frame >= 2 and gato.frame <= 5:
 			var frente := -1.0 if gato.flip_h else 1.0
 			_mover_horizontal(frente * velocidad_propulsion, delta)
+		return
+	if gato.animation == &"hit_reaction" and gato.is_playing():
+		return
+	if Input.is_physical_key_pressed(KEY_W):
+		if not bloqueo_sostenido:
+			bloqueo_sostenido = true
+			gato.play(&"bloqueo_entrada")
+		return
+	if bloqueo_sostenido:
+		bloqueo_sostenido = false
+		gato.play(&"bloqueo_salida")
+		return
+	if gato.animation == &"bloqueo_salida" and gato.is_playing():
 		return
 	if combustible > 0.0 and Input.is_action_just_pressed(&"bloquear"):
 		estado_vuelo = Vuelo.DESPEGUE
@@ -96,7 +110,20 @@ func _mover_horizontal(pixeles_por_segundo: float, delta: float) -> void:
 	gato.position.x = clampf(gato.position.x + pixeles_por_segundo * delta, 170.0, 1110.0)
 
 
+func recibir_golpe(desde_enfrente: bool) -> void:
+	if estado_vuelo != Vuelo.TIERRA or (desde_enfrente and bloqueo_sostenido):
+		return
+	bloqueo_sostenido = false
+	gato.stop()
+	gato.play(&"hit_reaction")
+
+
 func _unhandled_key_input(event: InputEvent) -> void:
-	if event is InputEventKey and event.physical_keycode == KEY_G and event.pressed and not event.echo:
+	if not event is InputEventKey or not event.pressed or event.echo:
+		return
+	if event.physical_keycode == KEY_1:
+		recibir_golpe(true)
+		get_viewport().set_input_as_handled()
+	elif event.physical_keycode == KEY_G:
 		get_viewport().set_input_as_handled()
 		get_tree().change_scene_to_file("res://callejon.tscn")

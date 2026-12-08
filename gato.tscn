@@ -1,5 +1,13 @@
 [gd_scene format=3 uid="uid://yc27ooeshgai"]
 
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_00.png" id="def0"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_01.png" id="def1"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_02.png" id="def2"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_03.png" id="def3"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_04.png" id="def4"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_05.png" id="def5"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_06.png" id="def6"]
+[ext_resource type="Texture2D" path="res://arte/gato/defensa/defensa_07.png" id="def7"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_12.png" id="jet6"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_13.png" id="jet7"]
 [ext_resource type="Texture2D" path="res://arte/gato/jetpack/jetpack_06.png" id="desc0"]
@@ -31,6 +39,24 @@
 
 [sub_resource type="SpriteFrames" id="Poses"]
 animations = [
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("def0")}, {"duration": 1.0, "texture": ExtResource("def1")}, {"duration": 1.0, "texture": ExtResource("def2")}],
+"loop": false,
+"name": &"bloqueo_entrada",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("def1")}, {"duration": 1.0, "texture": ExtResource("def3")}],
+"loop": false,
+"name": &"bloqueo_salida",
+"speed": 10.0
+},
+{
+"frames": [{"duration": 1.0, "texture": ExtResource("def4")}, {"duration": 1.0, "texture": ExtResource("def5")}, {"duration": 1.0, "texture": ExtResource("def6")}, {"duration": 1.0, "texture": ExtResource("def7")}],
+"loop": false,
+"name": &"hit_reaction",
+"speed": 10.0
+},
 {
 "frames": [{"duration": 0.75, "texture": ExtResource("desc0")}, {"duration": 0.75, "texture": ExtResource("desc1")}, {"duration": 0.75, "texture": ExtResource("desc2")}, {"duration": 0.75, "texture": ExtResource("desc3")}],
 "loop": false,
