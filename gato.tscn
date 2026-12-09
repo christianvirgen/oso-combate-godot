@@ -64,7 +64,7 @@ animations = [
 "speed": 10.0
 },
 {
-"frames": [{"duration": 0.5, "texture": ExtResource("gderr8")}, {"duration": 1.2, "texture": ExtResource("gderr9")}, {"duration": 1.5, "texture": ExtResource("gderr10")}, {"duration": 1.0, "texture": ExtResource("gderr11")}],
+"frames": [{"duration": 1.0, "texture": ExtResource("gderr8")}, {"duration": 3.5, "texture": ExtResource("gderr9")}, {"duration": 2.5, "texture": ExtResource("gderr10")}, {"duration": 1.0, "texture": ExtResource("gderr11")}],
 "loop": false,
 "name": &"ko",
 "speed": 10.0
